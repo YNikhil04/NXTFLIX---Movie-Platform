@@ -1,0 +1,313 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #0d0d0d;
+  color: #ffffff;
+  font-family: Roboto;
+  overflow-x: hidden;
+}
+
+.homepage-container {
+  min-height: 8vh;
+  width: 100%;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.8) 0%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+.logo {
+  color: #e50914;
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-item {
+  color: #cccccc;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.logout-btn {
+  background: transparent;
+  border: 1px solid #e50914;
+  color: #e50914;
+  padding: 6px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+  background-color: #e50914;
+  color: #ffffff;
+}
+
+.background-image-container {
+  background-image: url("https://picsum.photos/seed/nxtflixhero/1600/900");
+  background-size: cover;
+  background-position: center;
+
+  /* Container height and layout */
+  min-height: 400px;
+  width: 100%;
+  display: flex;
+  align-items: center; /* Vertically centers the text content */
+  padding-left: 80px; /* Pushes text to the left side */
+  box-sizing: border-box;
+}
+
+/* Inner wrapper to restrict content width */
+.content-box {
+  max-width: 450px;
+  color: #ffffff;
+}
+
+/* Bold Main Heading */
+.hero-title {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
+}
+
+/* Subtitle / Paragraph Description */
+.hero-description {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #d1d5db; /* Light gray text color */
+  margin: 0;
+}
+
+/* Trending Movies Section */
+.trending-section {
+  margin: 20px;
+}
+
+.heading {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+/* Scroll Container - Hides overflow for keyframe animation */
+.movies-container {
+  width: 100%;
+  overflow: hidden; /* Changed from overflow-x: auto to allow infinite loop */
+}
+
+/* Track - Handles the continuous left-to-right animation */
+.movie-list {
+  display: flex;
+  gap: 12px;
+  width: max-content; /* Critical: expands track so items don't squish */
+  padding-bottom: 10px;
+  animation: scrollRight 200s linear infinite; /* Animates infinitely */
+}
+
+/* Pause animation when user hovers over any card or the track */
+.movie-list:hover {
+  animation-play-state: paused;
+}
+
+/* Keyframes for Left-to-Right infinite movement */
+@keyframes scrollRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+/* Movie Card */
+.card {
+  position: relative;
+  min-width: 50px;
+  height: 210px;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  background-color: #111;
+  transition: transform 0.2s ease;
+  flex-shrink: 0; /* Critical: keeps cards from shrinking inside flexbox */
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Card Content Overlay (Gradient concentrated at bottom) */
+.overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.88) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 12px 10px;
+  box-sizing: border-box;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.title {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* Genre and Rating combined inline */
+.genre-rating {
+  color: #b3b3b3;
+  font-size: 11px;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Category Section */
+.grid-section {
+  padding: 20px;
+}
+
+.tabs-list {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+  overflow-x: auto;
+}
+
+.tab-btn {
+  background-color: #222222;
+  color: #ffffff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.tab-btn.active {
+  background-color: #e50914;
+  font-weight: bold;
+}
+
+/* Grid Layout */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+}
+
+/* Individual Grid Card */
+.grid-card {
+  position: relative;
+  height: 230px;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #111111;
+  cursor: pointer;
+}
+
+.grid-card:hover {
+  transform: scale(1.03);
+  transition: 0.2s;
+}
+
+.grid-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Rating Badge (Top Right) */
+.grid-rating {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: rgba(0, 0, 0, 0.7);
+  color: #ffc107; /* Yellow star and rating text */
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+/* Bottom Overlay Info */
+.grid-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 12px 10px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+  box-sizing: border-box;
+}
+
+.grid-title {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.grid-info {
+  color: #aaaaaa;
+  font-size: 11px;
+  margin-top: 4px;
+}

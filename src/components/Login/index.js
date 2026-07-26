@@ -8,6 +8,7 @@ import axios from "axios";
 export default function Login() {
   const [userMail, setuserMail] = useState("");
   const [userPass, setUserPass] = useState("");
+  const [errorMsg, setErrorMsg] = useState("");
 
   const navigate = useNavigate();
 
@@ -31,6 +32,9 @@ export default function Login() {
 
   const onClickSignInBtn = async () => {
     try {
+      if (!userMail || !userPass) {
+        return setErrorMsg("Enter Details");
+      }
       const payLoad = {
         email: userMail,
         password: userPass,
@@ -52,14 +56,20 @@ export default function Login() {
       //   console.log(res);
 
       if (res.status === 200) {
-        // console.log(res.data.data.token);
-        // navigate("/", { replace: true });
-        validCrendials(res.data.data.token);
-      } else {
-        console.log(res.message);
+        console.log(res.data);
+        validCrendials(res.data.jwt_token); // Adjust path based on API response key
+        navigate("/", { replace: true });
       }
-    } catch (e) {
-      console.log(e.message);
+    } catch (error) {
+      // 2. Error handling case (401, 400, 500, etc.)
+      if (error.response) {
+        // The server responded with a status code outside 2xx (e.g., 401)
+        console.log(error.response.data);
+        setErrorMsg(error.response.data.message || "Invalid Credentials");
+      } else {
+        // Network error or server not responding
+        setErrorMsg("Something went wrong. Please try again.");
+      }
     }
   };
 
@@ -107,6 +117,8 @@ export default function Login() {
           <button className="sign-in-btn" onClick={onClickSignInBtn}>
             Sign In
           </button>
+
+          <p className="error-msg">{errorMsg}</p>
         </div>
       </div>
     </div>

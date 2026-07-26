@@ -130,3 +130,7 @@
     padding: 20px;
   }
 }
+
+.error-msg {
+  color: white;
+}

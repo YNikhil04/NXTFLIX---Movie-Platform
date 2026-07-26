@@ -1,0 +1,172 @@
+body {
+  margin: 0;
+  background-color: #0d0d0d;
+  font-family: Arial, sans-serif;
+  color: #ffffff;
+}
+
+.watch-later-page {
+  min-height: 100vh;
+  background-color: #0d0d0d;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background-color: #000000;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.logo {
+  color: #e50914;
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-item {
+  color: #aaaaaa;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.nav-item.active {
+  color: #ffffff;
+}
+
+.watch-later-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.count-badge {
+  background-color: #e50914;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: bold;
+  border-radius: 50%;
+  padding: 2px 6px;
+  position: absolute;
+  top: -8px;
+  right: -12px;
+}
+
+.logout-btn {
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid #444;
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.watch-later-container {
+  padding: 40px 60px;
+}
+
+.page-heading {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+.empty-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 100px;
+}
+
+.empty-text {
+  color: #888888;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.browse-btn {
+  background-color: #e50914;
+  color: #ffffff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.watch-later-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.movie-card {
+  position: relative;
+  width: 170px;
+  height: 250px;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #1a1a1a;
+  cursor: pointer;
+}
+
+.movie-card:hover {
+  transform: scale(1.03);
+  transition: 0.2s ease;
+}
+
+.card-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-rating {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background-color: rgba(0, 0, 0, 0.75);
+  color: #ffc107;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 3px 8px;
+  border-radius: 10px;
+}
+
+.card-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 12px 10px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.95));
+  box-sizing: border-box;
+}
+
+.card-title {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-meta {
+  color: #aaaaaa;
+  font-size: 10px;
+  margin-top: 4px;
+  margin-bottom: 0;
+}
