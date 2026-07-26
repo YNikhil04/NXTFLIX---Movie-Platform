@@ -25,7 +25,6 @@ const tabsList = [
 export default function Homepage() {
   const [movies, setMovies] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("All");
-  const [filerMovies, setFilterMovies] = useState(movies);
   const navigate = useNavigate();
   useEffect(() => {
     const token = Cookies.get("jwt_token");
